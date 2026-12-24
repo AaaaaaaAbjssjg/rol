@@ -79,7 +79,7 @@ module.exports.run = async function ({ api, event, Threads }) {
         `📌  ${global.config.PREFIX}help লিখে সব commands দেখো!\n` +
         `🧠  AI প্রশ্ন করতে bot এর নাম লিখো\n\n` +
         `══════════════════════\n` +
-        `💎  ${global.config.BOTNAME || "EMon-BHai-BOT"}`;
+        `💎  ${global.config.BOTNAME || "Robiul-BOT"}`;
     } else {
       bodyMsg = threadData.customJoin;
     }
