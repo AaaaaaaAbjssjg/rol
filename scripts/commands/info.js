@@ -28,22 +28,20 @@ module.exports.run = async function ({ api, event }) {
   const botname  = global.config.BOTNAME || "EMon-BHai-BOT";
 
   const body =
-    `╔══════════════════╗\n` +
-    `   👑 BOT OWNER INFO   \n` +
-    `╚══════════════════╝\n\n` +
-    `👋 আস্সালামুয়ালাইকুম!\n\n` +
-    `👤 নাম : EMON HAWLADAR\n` +
-    `🧑 বয়স : 23+\n` +
-    `🌍 অবস্থান : Malaysia\n` +
-    `👫 Relationship : Single 😓\n\n` +
-    `══════════════════\n` +
-    `🔗 Facebook : https://www.facebook.com/EMon.BHai.FACEBOOK\n` +
-    `📱 WhatsApp : wa.me/+8801309991724\n` +
-    `══════════════════\n\n` +
-    `🤖 Bot : ${botname}\n` +
-    `📅 সময় : ${juswa}\n` +
-    `⏳ Uptime : ${hours}h ${minutes}m ${seconds}s\n\n` +
-    `══════════════════\n` +
+    `╔══════════════════╗\n`
+    `╭─ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ─╮
+│ 👤 Nᴀᴍᴇ       : Mᴏʜᴀᴍᴍᴀᴅ Rᴏʙɪᴜʟ
+│ 🧸 Nɪᴄᴋ       : Rᴏʙɪᴜʟ
+│ 🎂 Aɢᴇ        : 23+
+│ 💘 Rᴇʟᴀᴛɪᴏɴ : Sɪɴɢʟᴇ
+│ 🎓 Pʀᴏғᴇssɪᴏɴ : Sᴛᴜᴅᴇɴᴛ + Jᴏʙ
+│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : Pʀɪᴠᴀᴛᴇ
+│ 🏡 Lᴏᴄᴀᴛɪᴏɴ : 𝐃𝐡𝐚𝐤𝐚 - 𝐆𝐚𝐳𝐢𝐩𝐮𝐫
+├─ 🔗 Cᴏɴᴛᴀᴄᴛ ─╮
+│ 📘 Facebook  : fb.com/61594556540761
+│ 💬 Messenger: m.me/61594556540761
+│ 📞 WhatsApp  : wa.me/+9660572754616
+╰────────────────╯\n` +
     `💎 ${botname} ব্যবহার করার জন্য ধন্যবাদ!`;
 
   // info.png থাকলে সাথে পাঠাও, না থাকলে শুধু text
