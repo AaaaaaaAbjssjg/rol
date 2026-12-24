@@ -60,7 +60,7 @@ module.exports.run = async function ({ api, event, Users }) {
     try {
       await api.removeUserFromGroup(senderID, threadID);
       return api.sendMessage(
-        `╔══════════════════╗\n   🚨 ANTISPAM 🚫   \n╚══════════════════╝\n\n❌ ${name} কে kick করা হয়েছে!\n⚠️ কারণ : ৩ বার spam করা\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+        `╔══════════════════╗\n   🚨 ANTISPAM 🚫   \n╚══════════════════╝\n\n❌ ${name} কে kick করা হয়েছে!\n⚠️ কারণ : ৩ বার spam করা\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
         threadID
       );
     } catch (e) {
@@ -72,7 +72,7 @@ module.exports.run = async function ({ api, event, Users }) {
   }
 
   return api.sendMessage(
-    `╔══════════════════╗\n   🚨 ANTISPAM ⚠️   \n╚══════════════════╝\n\n⚠️ ${name}, এত দ্রুত message করা নিষেধ!\n\n▸ Warning : ${warns}/3\n▸ ৩টি warning এ kick করা হবে\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+    `╔══════════════════╗\n   🚨 ANTISPAM ⚠️   \n╚══════════════════╝\n\n⚠️ ${name}, এত দ্রুত message করা নিষেধ!\n\n▸ Warning : ${warns}/3\n▸ ৩টি warning এ kick করা হবে\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
     threadID
   );
 };
