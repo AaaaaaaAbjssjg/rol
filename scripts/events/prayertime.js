@@ -59,7 +59,7 @@ async function checkAndNotify(api) {
           const currentApi = cfg.api || api;
           if (!currentApi) continue;
           await currentApi.sendMessage(
-            `${info.emoji} নামাজের সময় হয়েছে! ${info.emoji}\n━━━━━━━━━━━━━━━━━━\n\n🕌 ${info.bn} নামাজের সময় এখন!\n🕐 সময়: ${t}\n📍 City: ${cfg.city || "Dhaka"}\n\n🤲 সকলকে নামাজ পড়ার আহ্বান জানানো হচ্ছে।\n\n🔵 اللَّهُ أَكْبَرُ\n━━━━━━━━━━━━━━━━━━\n💎 EMon-BHai-BOT`,
+            `${info.emoji} নামাজের সময় হয়েছে! ${info.emoji}\n━━━━━━━━━━━━━━━━━━\n\n🕌 ${info.bn} নামাজের সময় এখন!\n🕐 সময়: ${t}\n📍 City: ${cfg.city || "Dhaka"}\n\n🤲 সকলকে নামাজ পড়ার আহ্বান জানানো হচ্ছে।\n\n🔵 اللَّهُ أَكْبَرُ\n━━━━━━━━━━━━━━━━━━\n💎 Robiul-BOT`,
             threadID
           ).catch(() => {});
         }
