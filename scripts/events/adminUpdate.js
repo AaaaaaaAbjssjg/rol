@@ -55,7 +55,7 @@ module.exports.run = async function ({ api, event, Users }) {
       `└─────────────────────\n\n` +
       `✅  ${userName} এখন এই group এর Admin!\n\n` +
       `══════════════════════\n` +
-      `💎  ${global.config.BOTNAME || "EMon-BHai-BOT"}`;
+      `💎  ${global.config.BOTNAME || "Robiul-BOT"}`;
 
   } else if (adminEvent === "remove_admin") {
     msg =
@@ -71,7 +71,7 @@ module.exports.run = async function ({ api, event, Users }) {
       `└─────────────────────\n\n` +
       `❌  ${userName} আর এই group এর Admin নেই।\n\n` +
       `══════════════════════\n` +
-      `💎  ${global.config.BOTNAME || "EMon-BHai-BOT"}`;
+      `💎  ${global.config.BOTNAME || "Robiul-BOT"}`;
   }
 
   if (msg) {
