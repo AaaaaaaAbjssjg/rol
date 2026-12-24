@@ -26,7 +26,7 @@ module.exports.run = async function ({ api, event, Users }) {
       || (await Users.getNameUser(senderID).catch(() => "কেউ"));
 
     return api.sendMessage(
-      `╔══════════════════╗\n   🗑️ MSG DELETED   \n╚══════════════════╝\n\n👀 ${name} একটি message delete করেছে!\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+      `╔══════════════════╗\n   🗑️ MSG DELETED   \n╚══════════════════╝\n\n👀 ${name} একটি message delete করেছে!\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
       threadID
     );
   } catch (e) { /* silent */ }
