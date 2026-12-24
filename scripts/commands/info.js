@@ -1,3 +1,4 @@
+
 const fs = require("fs");
 const path = require("path");
 
@@ -20,35 +21,48 @@ module.exports.run = async function ({ api, event }) {
   const moment = require("moment-timezone");
   const { threadID, messageID } = event;
 
-  const time     = process.uptime();
-  const hours    = Math.floor(time / 3600);
-  const minutes  = Math.floor((time % 3600) / 60);
-  const seconds  = Math.floor(time % 60);
-  const juswa    = moment.tz("Asia/Dhaka").format("DD/MM/YYYY hh:mm:ss A");
-  const botname  = global.config.BOTNAME || "EMon-BHai-BOT";
+  const time = process.uptime();
+  const hours = Math.floor(time / 3600);
+  const minutes = Math.floor((time % 3600) / 60);
+  const seconds = Math.floor(time % 60);
+
+  const juswa = moment.tz("Asia/Dhaka")
+    .format("DD/MM/YYYY hh:mm:ss A");
+
+  const botname = global.config.BOTNAME || "ROBIUL-BOT";
 
   const body =
-    `╔══════════════════╗\n`
-    `╭─ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ─╮
-│ 👤 Nᴀᴍᴇ       : Mᴏʜᴀᴍᴍᴀᴅ Rᴏʙɪᴜʟ
-│ 🧸 Nɪᴄᴋ       : Rᴏʙɪᴜʟ
-│ 🎂 Aɢᴇ        : 23+
-│ 💘 Rᴇʟᴀᴛɪᴏɴ : Sɪɴɢʟᴇ
-│ 🎓 Pʀᴏғᴇssɪᴏɴ : Sᴛᴜᴅᴇɴᴛ + Jᴏʙ
-│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : Pʀɪᴠᴀᴛᴇ
-│ 🏡 Lᴏᴄᴀᴛɪᴏɴ : 𝐃𝐡𝐚𝐤𝐚 - 𝐆𝐚𝐳𝐢𝐩𝐮𝐫
-├─ 🔗 Cᴏɴᴛᴀᴄᴛ ─╮
-│ 📘 Facebook  : fb.com/61594556540761
-│ 💬 Messenger: m.me/61594556540761
-│ 📞 WhatsApp  : wa.me/+9660572754616
-╰────────────────╯\n` +
-    `💎 ${botname} ব্যবহার করার জন্য ধন্যবাদ!`;
+    `╭━━━ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ━━━╮\n` +
+    `│\n` +
+    `│ 👤 Nᴀᴍᴇ       : Mᴏʜᴀᴍᴍᴀᴅ Rᴏʙɪᴜʟ\n` +
+    `│ 🧸 Nɪᴄᴋ       : Rᴏʙɪᴜʟ\n` +
+    `│ 🎂 Aɢᴇ        : 23+\n` +
+    `│ 💘 Rᴇʟᴀᴛɪᴏɴ   : Sɪɴɢʟᴇ\n` +
+    `│ 🎓 Pʀᴏғᴇssɪᴏɴ : Sᴛᴜᴅᴇɴᴛ + Jᴏʙ\n` +
+    `│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ  : Pʀɪᴠᴀᴛᴇ\n` +
+    `│ 🏡 Lᴏᴄᴀᴛɪᴏɴ   : 𝐃𝐡𝐚𝐤𝐚 - 𝐆𝐚𝐳𝐢𝐩𝐮𝐫\n` +
+    `│\n` +
+    `├━━━ 🔗 Cᴏɴᴛᴀᴄᴛ ━━━╮\n` +
+    `│\n` +
+    `│ 📘 Facebook  : fb.com/61594556540761\n` +
+    `│ 💬 Messenger : m.me/61594556540761\n` +
+    `│ 📞 WhatsApp  : wa.me/+9660572754616\n` +
+    `│\n` +
+    `╰━━━━━━━━━━━━━━━━━━╯\n\n` +
+    `╭━━━ 🤖 Bᴏᴛ Sᴛᴀᴛᴜs ━━━╮\n` +
+    `│\n` +
+    `│ 🤖 Bᴏᴛ Nᴀᴍᴇ : ${botname}\n` +
+    `│ 📅 Dᴀᴛᴇ    : ${juswa}\n` +
+    `│ ⏳ Uᴘᴛɪᴍᴇ  : ${hours}h ${minutes}m ${seconds}s\n` +
+    `│\n` +
+    `╰━━━━━━━━━━━━━━━━━━╯\n\n` +
+    `💎 Thanks for using ${botname}! ❤️`;
 
-  // info.png থাকলে সাথে পাঠাও, না থাকলে শুধু text
   if (fs.existsSync(INFO_IMG)) {
     return api.sendMessage(
       { body, attachment: fs.createReadStream(INFO_IMG) },
-      threadID, messageID
+      threadID,
+      messageID
     );
   }
 
