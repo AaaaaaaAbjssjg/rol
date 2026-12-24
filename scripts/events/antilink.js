@@ -78,7 +78,7 @@ module.exports.run = async function ({ api, event, Threads }) {
     try {
       await api.removeUserFromGroup(senderID, threadID);
       return api.sendMessage(
-        `╔══════════════════╗\n   🔗 ANTILINK 🚫   \n╚══════════════════╝\n\n❌ একজন member কে kick করা হয়েছে!\n⚠️ কারণ : ৩ বার link share করা\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+        `╔══════════════════╗\n   🔗 ANTILINK 🚫   \n╚══════════════════╝\n\n❌ একজন member কে kick করা হয়েছে!\n⚠️ কারণ : ৩ বার link share করা\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
         threadID
       );
     } catch (e) {
@@ -87,7 +87,7 @@ module.exports.run = async function ({ api, event, Threads }) {
   }
 
   return api.sendMessage(
-    `╔══════════════════╗\n   🔗 ANTILINK ⚠️   \n╚══════════════════╝\n\n⚠️ Warning ${warns}/3\n🚫 এই group এ link share করা নিষেধ!\n\n▸ তোমার message delete করা হয়েছে\n▸ ৩টি warning এ kick করা হবে\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+    `╔══════════════════╗\n   🔗 ANTILINK ⚠️   \n╚══════════════════╝\n\n⚠️ Warning ${warns}/3\n🚫 এই group এ link share করা নিষেধ!\n\n▸ তোমার message delete করা হয়েছে\n▸ ৩টি warning এ kick করা হবে\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
     threadID
   );
 };
