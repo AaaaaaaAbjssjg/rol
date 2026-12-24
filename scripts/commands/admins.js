@@ -32,7 +32,7 @@ module.exports.run = async function({ api, event }) {
         msg += `${i + 1}. 👑 Unknown\n   🔖 ${admins[i].uid}\n\n`;
       }
     }
-    msg += `══════════════════\n💎 EMon-BHai-BOT`;
+    msg += `══════════════════\n💎 Robiul-bot`;
     return api.sendMessage(msg, threadID, messageID);
   } catch (err) {
     console.error(err);
