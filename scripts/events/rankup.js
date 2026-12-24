@@ -71,7 +71,7 @@ module.exports.run = async function ({ api, event, Users }) {
     const nextInfo = nextRank ? `\n▸ পরের rank : ${nextRank.name} (${nextRank.min - newXP} XP বাকি)` : "\n🎊 সর্বোচ্চ rank অর্জন!";
 
     return api.sendMessage(
-      `╔══════════════════╗\n   🏆 RANK UP!   \n╚══════════════════╝\n\n🎉 অভিনন্দন, ${name}!\n\n▸ আগের rank : ${oldRank.name}\n▸ নতুন rank : ${newRank.name}\n▸ মোট XP : ${newXP.toLocaleString()}${nextInfo}\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+      `╔══════════════════╗\n   🏆 RANK UP!   \n╚══════════════════╝\n\n🎉 অভিনন্দন, ${name}!\n\n▸ আগের rank : ${oldRank.name}\n▸ নতুন rank : ${newRank.name}\n▸ মোট XP : ${newXP.toLocaleString()}${nextInfo}\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
       threadID
     );
   }
