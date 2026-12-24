@@ -4,17 +4,18 @@
   "language": "en",
   "notification": true,
   "approval": false,
-  "OPERATORNAME": "Robiul Islam",
-  "OPERATORID": "61596754125885",
-  "OPERATORLINK": "https://www.facebook.com/61596754125885",
+  "OPERATORNAME": "EMON HAWLADAR",
+  "OPERATORID": "100075290587473",
+  "OPERATORLINK": "https://www.facebook.com/EMon.BHai.FACEBOOK",
   "BOTNAME": "[ / ] • ➠তো্ঁমা্ঁগো্ঁ জা্ঁন্ঁ,লা্ঁগি্ঁ 🫦🥵🥀",
   "PREFIX": "/",
   "OPERATOR": [
-    "61596754125885"
+    "61596754125885",
+    "61594237220940"
   ],
   "ADMINBOT": [
-    "61594237220940",
-    "61596754125885"
+    "61596754125885",
+    "61594237220940"
   ],
   "OWNER": ["100075290587473"],
   "APPROVED": [],
