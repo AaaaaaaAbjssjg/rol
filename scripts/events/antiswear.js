@@ -63,7 +63,7 @@ module.exports.run = async function ({ api, event, Threads, Users }) {
     try {
       await api.removeUserFromGroup(senderID, threadID);
       return api.sendMessage(
-        `╔══════════════════╗\n   🤬 ANTISWEAR 🚫   \n╚══════════════════╝\n\n❌ ${name} কে kick করা হয়েছে!\n⚠️ কারণ : ৩ বার গালাগাল\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+        `╔══════════════════╗\n   🤬 ANTISWEAR 🚫   \n╚══════════════════╝\n\n❌ ${name} কে kick করা হয়েছে!\n⚠️ কারণ : ৩ বার গালাগাল\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
         threadID
       );
     } catch (e) {
@@ -72,7 +72,7 @@ module.exports.run = async function ({ api, event, Threads, Users }) {
   }
 
   return api.sendMessage(
-    `╔══════════════════╗\n   🤬 ANTISWEAR ⚠️   \n╚══════════════════╝\n\n⚠️ ${name}, এই ধরনের ভাষা ব্যবহার করা নিষেধ!\n\n▸ Warning : ${warns}/3\n▸ Message delete করা হয়েছে\n▸ ৩টি warning এ kick করা হবে\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+    `╔══════════════════╗\n   🤬 ANTISWEAR ⚠️   \n╚══════════════════╝\n\n⚠️ ${name}, এই ধরনের ভাষা ব্যবহার করা নিষেধ!\n\n▸ Warning : ${warns}/3\n▸ Message delete করা হয়েছে\n▸ ৩টি warning এ kick করা হবে\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
     threadID
   );
 };
