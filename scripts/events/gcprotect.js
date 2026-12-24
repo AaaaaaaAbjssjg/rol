@@ -48,7 +48,7 @@ module.exports.run = async function ({ api, event, Users }) {
     } catch (e) { /* bot admin না হলে fail হবে */ }
 
     return api.sendMessage(
-      `╔══════════════════╗\n   🛡️ GC PROTECT ⚠️   \n╚══════════════════╝\n\n🚫 ${authorName} group এর নাম পরিবর্তন করেছে!\n\n▸ আগে : ${oldName}\n▸ এখন : ${newName}\n\n🔄 নাম আগের অবস্থায় ফিরিয়ে দেওয়া হয়েছে।\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+      `╔══════════════════╗\n   🛡️ GC PROTECT ⚠️   \n╚══════════════════╝\n\n🚫 ${authorName} group এর নাম পরিবর্তন করেছে!\n\n▸ আগে : ${oldName}\n▸ এখন : ${newName}\n\n🔄 নাম আগের অবস্থায় ফিরিয়ে দেওয়া হয়েছে।\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
       threadID
     );
   }
@@ -80,7 +80,7 @@ module.exports.run = async function ({ api, event, Users }) {
 
     const action = adminEvent === "add_admin" ? "Admin বানিয়েছে" : "Admin থেকে সরিয়েছে";
     return api.sendMessage(
-      `╔══════════════════╗\n   🛡️ GC PROTECT ⚠️   \n╚══════════════════╝\n\n🚫 ${authorName} — ${targetName} কে ${action}!\n\n⚠️ অননুমোদিত পরিবর্তন সনাক্ত হয়েছে।\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+      `╔══════════════════╗\n   🛡️ GC PROTECT ⚠️   \n╚══════════════════╝\n\n🚫 ${authorName} — ${targetName} কে ${action}!\n\n⚠️ অননুমোদিত পরিবর্তন সনাক্ত হয়েছে।\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
       threadID
     );
   }
