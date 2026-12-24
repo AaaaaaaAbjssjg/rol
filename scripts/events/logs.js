@@ -43,7 +43,7 @@ module.exports.run = async function ({ api, event, Threads }) {
   if (!task) return;
 
   const report =
-    `╔══════════════════╗\n   🔔 BOT NOTIFICATION   \n╚══════════════════╝\n\n${task}\n\n▸ Thread ID : ${event.threadID}\n▸ Author ID : ${event.author}\n▸ সময় : ${now}\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`;
+    `╔══════════════════╗\n   🔔 BOT NOTIFICATION   \n╚══════════════════╝\n\n${task}\n\n▸ Thread ID : ${event.threadID}\n▸ Author ID : ${event.author}\n▸ সময় : ${now}\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`;
 
   return api.sendMessage(report, global.config.ADMINBOT[0], (error) => {
     if (error) return logger("", "");
