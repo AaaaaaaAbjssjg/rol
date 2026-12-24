@@ -38,7 +38,7 @@ module.exports.run = async function ({ api, event, Users, Threads }) {
       `│ 📋  কারণ : {type}\n` +
       `└─────────────────────\n\n` +
       `══════════════════════\n` +
-      `💎  ${global.config.BOTNAME || "EMon-BHai-BOT"}`;
+      `💎  ${global.config.BOTNAME || "Robiul-BOT"}`;
   } else {
     bodyMsg = data.customLeave;
   }
