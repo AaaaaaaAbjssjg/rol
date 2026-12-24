@@ -18,7 +18,7 @@ module.exports.run = async function ({ api, event, Threads, Users }) {
     await Threads.setData(threadID, { name: newName });
 
     return api.sendMessage(
-      `╔══════════════════╗\n   ✏️ GROUP NAME   \n╚══════════════════╝\n\n✅ Group নাম পরিবর্তন হয়েছে!\n\n▸ আগে : ${oldName}\n▸ এখন : ${newName}\n▸ করেছে : ${authorName}\n\n══════════════════\n💎 ${global.config.BOTNAME || "EMon-BHai-BOT"}`,
+      `╔══════════════════╗\n   ✏️ GROUP NAME   \n╚══════════════════╝\n\n✅ Group নাম পরিবর্তন হয়েছে!\n\n▸ আগে : ${oldName}\n▸ এখন : ${newName}\n▸ করেছে : ${authorName}\n\n══════════════════\n💎 ${global.config.BOTNAME || "Robiul-BOT"}`,
       threadID
     );
   }
