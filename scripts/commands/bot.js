@@ -5,7 +5,7 @@ const path = require('path');
 module.exports = {
   config: {
     name: "bot",
-    "bby"
+    "bby",
     version: "1.0.0",
     aliases: ["mim"],
     permission: 0,
