@@ -18,7 +18,7 @@ module.exports.run = async function({ api, event, args, Users }) {
 	let name = (data && data[event.senderID]) ? data[event.senderID].name : "বন্ধু";
 
 	return api.sendMessage(
-		`╔══════════════════╗\n   🕐 DATE & TIME   \n╚══════════════════╝\n\n👋 হ্যালো, ${name}!\n\n🕐 সময় : ${time}\n📅 তারিখ : ${date}\n🌍 টাইমজোন : Asia/Dhaka\n\n══════════════════\n💎 EMon-BHai-BOT`,
+		`╔══════════════════╗\n   🕐 DATE & TIME   \n╚══════════════════╝\n\n👋 হ্যালো, ${name}!\n\n🕐 সময় : ${time}\n📅 তারিখ : ${date}\n🌍 টাইমজোন : Asia/Dhaka\n\n══════════════════\n💎 ROBIUL-BOT`,
 		event.threadID, event.messageID
 	);
 };
