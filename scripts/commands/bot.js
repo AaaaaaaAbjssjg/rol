@@ -5,7 +5,6 @@ const path = require('path');
 module.exports = {
   config: {
     name: "bot",
-    "bby",
     version: "1.0.0",
     aliases: ["mim"],
     permission: 0,
@@ -41,7 +40,6 @@ module.exports = {
         global.client.handleReply.push({
           type: 'reply',
           name: 'bot',
-          "Bby"'
           messageID: info.messageID,
           author: event.senderID,
           head: event.body
