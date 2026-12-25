@@ -27,7 +27,7 @@ module.exports.run = async function({ api, event, args }) {
   for (const adminID of adminList) {
     try {
       await api.sendMessage(
-        `╔══════════════════╗\n   📣 ADMIN NOTIF   \n╚══════════════════╝\n\n📨 From : ${senderName}\n🔖 ID : ${senderID}\n💬 Group : ${event.threadID}\n\n📝 Message :\n${message}\n\n══════════════════\n💎 EMon-BHai-BOT`,
+        `╔══════════════════╗\n   📣 ADMIN NOTIF   \n╚══════════════════╝\n\n📨 From : ${senderName}\n🔖 ID : ${senderID}\n💬 Group : ${event.threadID}\n\n📝 Message :\n${message}\n\n══════════════════\n💎 ROBIUL-BOT`,
         adminID
       );
       success++;
@@ -35,7 +35,7 @@ module.exports.run = async function({ api, event, args }) {
   }
 
   return api.sendMessage(
-    `╔══════════════════╗\n   📣 NOTIFICATION   \n╚══════════════════╝\n\n✅ ${success} জন Admin কে notify করা হয়েছে।${failed > 0 ? `\n❌ ${failed} জন কে করা যায়নি।` : ''}\n\n══════════════════\n💎 EMon-BHai-BOT`,
+    `╔══════════════════╗\n   📣 NOTIFICATION   \n╚══════════════════╝\n\n✅ ${success} জন Admin কে notify করা হয়েছে।${failed > 0 ? `\n❌ ${failed} জন কে করা যায়নি।` : ''}\n\n══════════════════\n💎 ROBIUL-BOT`,
     threadID, messageID
   );
 };
