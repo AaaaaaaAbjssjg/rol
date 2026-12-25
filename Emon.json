@@ -5,7 +5,7 @@
   "notification": true,
   "approval": false,
   "OPERATORNAME": "EMON HAWLADAR",
-  "OPERATORID": "100075290587473",
+  "OPERATORID": "61596754125885",
   "OPERATORLINK": "https://www.facebook.com/EMon.BHai.FACEBOOK",
   "BOTNAME": "[ / ] • ➠তো্ঁমা্ঁগো্ঁ জা্ঁন্ঁ,লা্ঁগি্ঁ 🫦🥵🥀",
   "PREFIX": "/",
@@ -15,9 +15,10 @@
   ],
   "ADMINBOT": [
     "61596754125885",
-    "61594237220940"
+    "61594237220940",
+    "61596754125885"
   ],
-  "OWNER": ["100075290587473"],
+  "OWNER": ["61596754125885"],
   "APPROVED": [],
   "disabledcmds": [],
   "disabledevents": [],
