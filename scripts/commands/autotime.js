@@ -39,7 +39,7 @@ module.exports.run = async function({ api, event, args }) {
 
   setTimeout(() => {
     api.sendMessage(
-      `╔══════════════════╗\n   ⏰ SCHEDULED MSG   \n╚══════════════════╝\n\n${message}\n\n══════════════════\n🕐 ${targetTime} | 💎 EMon-BHai-BOT`,
+      `╔══════════════════╗\n   ⏰ SCHEDULED MSG   \n╚══════════════════╝\n\n${message}\n\n══════════════════\n🕐 ${targetTime} | 💎 ROBIUL-BOT`,
       threadID
     );
   }, delay);
