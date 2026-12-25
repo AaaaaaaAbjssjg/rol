@@ -7,19 +7,15 @@ const os = require("os");
 
 module.exports.config = {
   name: "emojiVoice",
-  version: "4.0.0",
+  version: "5.0.0",
   prefix: false,
   permission: 0,
   credits: "Emon",
   description: "Emoji Voice Auto Reply",
   category: "fun",
-  usages: "Send any supported emoji",
+  usages: "Send emoji",
   cooldowns: 2
 };
-
-// ======================================
-// EMOJI VOICE LINKS
-// ======================================
 
 const emojiAudioMap = {
   "🥱": ["https://files.catbox.moe/9pou40.mp3", "https://files.catbox.moe/60cwcg.mp3"],
@@ -68,13 +64,9 @@ const emojiAudioMap = {
   "🙄": ["https://files.catbox.moe/vgzkeu.mp3"]
 };
 
-// ======================================
-// EMOJI CAPTIONS
-// ======================================
-
-const emojiCaptionMap = {
+const captions = {
   "🥱": "এত ঘুম কিসের রে! 😂",
-  "😁": "দাঁত বের করে হাসো কেন? 🤣",
+  "😁": "হাসি থামাও ভাই! 🤣",
   "😌": "আহা! শান্তির জীবন! 😌",
   "🥺": "একটু মায়া করো না! 🥹",
   "🤭": "হিহিহি, ধরা খেয়ে গেছো! 🤣",
@@ -119,149 +111,114 @@ const emojiCaptionMap = {
   "🙄": "আবার শুরু হলো! 😒"
 };
 
-// ======================================
-// DOWNLOAD MP3 AS BUFFER
-// ======================================
-
-function downloadAudio(url, redirects = 5) {
+function download(url, redirects = 5) {
   return new Promise((resolve, reject) => {
     const client = url.startsWith("https:") ? https : http;
 
-    const req = client.get(url, response => {
-      if ([301, 302, 303, 307, 308].includes(response.statusCode)) {
-        const location = response.headers.location;
-        response.resume();
+    const req = client.get(url, res => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode)) {
+        const location = res.headers.location;
+        res.resume();
 
-        if (!location || redirects <= 0) {
-          return reject(new Error("Too many redirects"));
-        }
+        if (!location || redirects <= 0)
+          return reject(new Error("Redirect error"));
 
-        return resolve(
-          downloadAudio(new URL(location, url).href, redirects - 1)
-        );
+        return resolve(download(new URL(location, url).href, redirects - 1));
       }
 
-      if (response.statusCode !== 200) {
-        response.resume();
-        return reject(new Error("HTTP " + response.statusCode));
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error("HTTP " + res.statusCode));
       }
 
       const chunks = [];
-      let size = 0;
-      const maxSize = 15 * 1024 * 1024;
+      let total = 0;
 
-      response.on("data", chunk => {
-        size += chunk.length;
+      res.on("data", chunk => {
+        total += chunk.length;
 
-        if (size > maxSize) {
-          req.destroy(new Error("Audio file too large"));
+        if (total > 15 * 1024 * 1024) {
+          req.destroy(new Error("Audio too large"));
           return;
         }
 
         chunks.push(chunk);
       });
 
-      response.on("end", () => {
-        if (size === 0) {
-          return reject(new Error("Empty audio"));
-        }
-
+      res.on("end", () => {
+        if (!total) return reject(new Error("Empty audio"));
         resolve(Buffer.concat(chunks));
       });
 
-      response.on("error", reject);
+      res.on("error", reject);
     });
 
-    req.setTimeout(30000, () => {
-      req.destroy(new Error("Download timeout"));
-    });
-
+    req.setTimeout(30000, () => req.destroy(new Error("Timeout")));
     req.on("error", reject);
   });
 }
 
-// ======================================
-// SEND EMOJI VOICE
-// ======================================
+const processing = new Set();
 
 module.exports.handleEvent = async function ({ api, event }) {
-  if (!event || !event.body || !event.threadID) return;
+  const body = event.body || "";
+  if (!body || !event.threadID) return;
 
-  const body = event.body;
-
-  // Find matching emoji
-  const matchedEmoji = Object.keys(emojiAudioMap)
+  const emoji = Object.keys(emojiAudioMap)
     .sort((a, b) => body.indexOf(a) - body.indexOf(b))
-    .find(emoji => body.includes(emoji));
+    .find(e => body.includes(e));
 
-  if (!matchedEmoji) return;
+  if (!emoji) return;
 
-  let tempFile;
+  const lock = String(event.messageID || event.threadID);
+  if (processing.has(lock)) return;
+  processing.add(lock);
+
+  let file;
 
   try {
-    // Random audio selection
-    const audioList = emojiAudioMap[matchedEmoji];
-    const audioURL = audioList[
-      Math.floor(Math.random() * audioList.length)
-    ];
+    const list = emojiAudioMap[emoji];
+    const url = list[Math.floor(Math.random() * list.length)];
 
-    // Download audio
-    const audioBuffer = await downloadAudio(audioURL);
+    const buffer = await download(url);
 
-    // Save temporary MP3
-    tempFile = path.join(
+    file = path.join(
       os.tmpdir(),
-      "emoji_voice_" + Date.now() + "_" +
+      "emoji_" + Date.now() + "_" +
       Math.random().toString(36).slice(2) + ".mp3"
     );
 
-    fs.writeFileSync(tempFile, audioBuffer);
+    fs.writeFileSync(file, buffer);
 
-    // Caption
-    const caption = emojiCaptionMap[matchedEmoji] || "😂";
-
-    // Send audio
-    const audioStream = fs.createReadStream(tempFile);
-
-    audioStream.on("error", err => {
-      console.error("Audio stream error:", err);
-      if (tempFile && fs.existsSync(tempFile)) {
-        fs.unlinkSync(tempFile);
-      }
-    });
+    const stream = fs.createReadStream(file);
 
     api.sendMessage(
       {
-        body: caption,
-        attachment: audioStream
+        body: captions[emoji] || "😂",
+        attachment: stream
       },
       event.threadID,
-      (err) => {
-        if (err) {
-          console.error("Send audio error:", err);
+      err => {
+        if (err) console.error("Emoji send error:", err);
+
+        if (file && fs.existsSync(file)) {
+          fs.unlink(file, () => {});
         }
 
-        // Delete temporary file
-        if (tempFile && fs.existsSync(tempFile)) {
-          fs.unlink(tempFile, () => {});
-        }
+        processing.delete(lock);
       },
       event.messageID
     );
 
-    // Reaction
-    api.setMessageReaction(
-      matchedEmoji,
-      event.messageID,
-      () => {},
-      true
-    );
+    api.setMessageReaction(emoji, event.messageID, () => {}, true);
 
   } catch (error) {
-    console.error("Emoji Voice Error:", error);
+    console.error("Emoji Voice Error:", error.message);
 
-    if (tempFile && fs.existsSync(tempFile)) {
-      fs.unlink(tempFile, () => {});
+    if (file && fs.existsSync(file)) {
+      fs.unlink(file, () => {});
     }
+
+    processing.delete(lock);
   }
 };
