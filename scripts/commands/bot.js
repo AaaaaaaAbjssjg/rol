@@ -41,6 +41,7 @@ module.exports = {
         global.client.handleReply.push({
           type: 'reply',
           name: 'bot',
+          "Bby"'
           messageID: info.messageID,
           author: event.senderID,
           head: event.body
