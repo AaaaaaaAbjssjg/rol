@@ -15,9 +15,9 @@ module.exports.config = {
 
 module.exports.languages = {
   "en": {
-    "list": "╔══════════════════╗\n   👑 BOT ADMINS   \n╚══════════════════╝\n\n📋 মোট Admin : %1 জন\n\n%2\n══════════════════\n💎 EMon-BHai-BOT",
-    "added": "╔══════════════════╗\n   👑 ADMIN ADDED   \n╚══════════════════╝\n\n✅ %1 কে Admin করা হয়েছে!\n🔖 UID : %2\n\n══════════════════\n💎 EMon-BHai-BOT",
-    "removed": "╔══════════════════╗\n   👑 ADMIN REMOVED   \n╚══════════════════╝\n\n✅ %1 এর Admin permission সরানো হয়েছে!\n🔖 UID : %2\n\n══════════════════\n💎 EMon-BHai-BOT",
+    "list": "╔══════════════════╗\n   👑 BOT ADMINS   \n╚══════════════════╝\n\n📋 মোট Admin : %1 জন\n\n%2\n══════════════════\n💎 Robiul-BOT",
+    "added": "╔══════════════════╗\n   👑 ADMIN ADDED   \n╚══════════════════╝\n\n✅ %1 কে Admin করা হয়েছে!\n🔖 UID : %2\n\n══════════════════\n💎 Robiuli-BOT",
+    "removed": "╔══════════════════╗\n   👑 ADMIN REMOVED   \n╚══════════════════╝\n\n✅ %1 এর Admin permission সরানো হয়েছে!\n🔖 UID : %2\n\n══════════════════\n💎 Robiul-BOT",
     "alreadyAdmin": "❌ %1 ইতিমধ্যে Admin।",
     "notAdmin": "❌ %1 Admin না।",
     "cantRemoveSelf": "❌ নিজেকে Admin থেকে সরাতে পারবে না।",
