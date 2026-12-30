@@ -1,5 +1,5 @@
 module.exports = async ({ api, event }) => {
-  const logger = require('./Emon/catalogs/Emonc.js')
+  const logger = require('./Emon/Emonc.js')
   
   const configCustom = {
     autosetbio: {
