@@ -1,5 +1,5 @@
 module.exports = async ({ api, event }) => {
-  const logger = require('./Emon/Emonc.js')
+  const logger = require('./Emon/catalogs/Emonc.js')
   
   const configCustom = {
     autosetbio: {
@@ -13,7 +13,7 @@ module.exports = async ({ api, event }) => {
       note: 'bot will update you on his informations like all users, all groups, all operators, all admins every 30 minutes'
     },
     greetings: {
-      status: false,
+      status: true,
       morning: `goodmorning everyone, have a nice day.`,
       afternoon: `goodafternoon everyone, don't forget to eat your lunch.`,
       evening: `goodevening everyone, don't forget to eat.`,
@@ -28,7 +28,7 @@ module.exports = async ({ api, event }) => {
     },
     autoDeleteCache: {
       status: true,
-      time: 40, // 40 minutes
+      time: 10, // 10 minutes
       note: 'auto delete caches, kindly set the status to true, if you dont want to delete caches, set the status to false.'
     },
     autoRestart: {
@@ -144,3 +144,21 @@ if (á = nam.find(i => i.timer == new Date(Date.now()+25200000).toLocaleString()
     if(config.status) {
       setInterval(async () => {
           const list = [
+              ...(await api.getThreadList(1, null, ['PENDING'])),
+              ...(await api.getThreadList(1, null, ['OTHER']))
+          ];
+          if (list[0]) {
+              api.sendMessage('this thread is automatically approved by our system.', list[0].threadID);
+          }
+      }, config.time * 60 * 1000)
+    }
+  }
+
+autosetbio(configCustom.autosetbio)
+notification(configCustom.notification)
+greetings(configCustom.greetings)
+reminder(configCustom.reminder)
+autoDeleteCache(configCustom.autoDeleteCache)
+autoRestart(configCustom.autoRestart)
+accpetPending(configCustom.accpetPending)
+};
